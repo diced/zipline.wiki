@@ -1,85 +1,84 @@
-# Upload
+# Uploader Configuration (**`uploader.*`**)
 
-**Config Property:** `upload`
+| Property | Description | Example |
+|-|-|-|
+| **`length`**: **number** | How long the randomly generated names should be | `6` |
+| **`temp`**: **string** | Where temporary files are stored | `./temp` |
+| **`upload`**: **string** | Where uploads are stored | `./uploads` |
+| **`route`**: **string** | Where uploads are served | `/u` or `/images`, etc |
+| **`blacklistedExt`**: **string[]** | An array of blacklisted extentions | `["jpeg", "avi"]` |
 
-| Config Property     | Type    | Description / Expected Values                                |
-| ------------------- | ------- | ------------------------------------------------------------ |
-| `upload.fileLength` | integer | how long the random id for a file should be                  |
-| `upload.tempDir`    | string  | temporary directory, files are stored here and then deleted. |
-| `upload.uploadDir`  | string  | upload directory (where all uploads are stored)              |
-| `upload.route`      | string  | Route for uploads, default is /u, ex.`/u/hd27ua.png`              |
+# Shortener Configuration (**`shortener.*`**)
 
-# User Settings
+| Property | Description | Example |
+|-|-|-|
+| **`length`**: **number** | How long the randomly generated names should be | `4` |
+| **`route`**: **string** | Where uploads are served | `/s` or `/url`, etc |
 
-**Config Property:** `user`
+# Notes Configuration (**`notes.*`**)
 
-| Config Property     | Type    | Description / Expected Values                                |
-| ------------------- | ------- | ------------------------------------------------------------ |
-| `user.tokenLength`  | integer | How long the randomly generated user token should be         |
+| Property | Description | Example |
+|-|-|-|
+| **`length`**: **number** | How long the randomly generated names should be | `4` |
+| **`route`**: **string** | Where uploads are served | `/n` or `/note`, etc |
 
-# Site Settings
+# Core Configuration (**`core.*`**)
 
-**Config Property:** `site`
+| Property | Description | Example |
+|-|-|-|
+| **`secure`**: **boolean** | If the server is `HTTP` or `HTTPS` (secure) | `false` |
+| **`log`**: **boolean** | Logs when routes are accessed, like `/` or `/api/upload` | `true` |
+| **`adminPassword`**: **string** | The administrators password, used to create accounts and more! | `false` |
+| **`sessionSecret`**: **string** | The session secret, for storing users in a browser session, this can literally be anything. | `asdfghjkl` |
+| **`saltRounds`**: **string** | How many salt rounds needed for encrypting passwords | `10` |
+| **`userTokenLength`**: **number** | How long the randomly generated auth tokens are | `34` |
+| **`ssl`**: **Core SSL** | [See Core SSL Configuration](#core-ssl-configuration-coressl)  |  |
+| **`port`**: **Core Ports** | [See Core Port Configuration](#core-ports-configuration-coreport)  |  |
 
-| Config Property | Type    | Description / Expected Values                          |
-| --------------- | ------- | ------------------------------------------------------ |
-| `site.protocol` | integer | protocol (http or https)                               |
-| `site.serveHTTP`   | string  | Port to run the web server on with HTTP (can be used with nginx + CloudFlare as a reverse proxy and let CloudFlare take care of SSL) |
-| `site.serveHTTPS`   | string  | Port to run the web server on with HTTPS (only will be used if `site.protocol` is `https`) (you will need SSL certificates! See [this](#site-ssl-settings)) |
-| `site.logRoutes` | boolean | Wether or not to log routes when they are requested      |
 
-# Site SSL Settings
+# Core SSL Configuration (**`core.ssl.*`**)
 
-**Config Property:** `site.ssl`
+| Property | Description | Example |
+|-|-|-|
+| **`key`**: **string** | The SSL server key | `./ssl/server.key` |
+| **`cert`**: **string** | The SSL certificate | `./ssl/server.crt` |
 
-| Config Property | Type   | Description / Expected Values                   |
-| --------------- | ------ | ----------------------------------------------- |
-| `site.ssl.key`       | string | path to ssl private key. ex: `./ssl/server.key` |
-| `site.ssl.cert`      | string | path to ssl certificate. ex: `./ssl/cert.crt`   |
+# Core Ports Configuration (**`core.port.*`**)
 
-# Administrator User
+| Property | Description | Example |
+|-|-|-|
+| **`secure`**: **number** | What port the server should run on when in secure mode | `433` |
+| **`unsecure`**: **number** | What port the server should run on when in unsecure mode | `8080` |
 
-**Config Property:** `administrator`
+# Meta Configuration (**`meta.*`**)
 
-| Config Property               | Type   | Description / Expected Values                                                                            |
-| ----------------------------- | ------ | -------------------------------------------------------------------------------------------------------- |
-| `administrator.password`      | string | password of administrator user (NOT RECOMENDED to use administrator user, set this to a SECURE password) |
+| Property | Description | Example |
+|-|-|-|
+| **`favicon`**: **string** | A URL for the favicon | `/public/assets/my_custom_image.png` or `https://some-thing-here.com/image/cat.png` |
+| **`title`**: **string** | The title that will appear on browsers, like `<title> - Login` | `Zipline` |
 
-# Database Configuration
+# Discord Webhook Configuration (**`discordWebhook.*`**)
 
-**Config Property:** `orm`
+| Property | Description | Example |
+|-|-|-|
+| **`enabled`**: **boolean** | Whether or not events should be  | |
+| **`url`**: **string** | The webhook URL | `https://canary.discord.com/api/webhooks/??/??` |
+| **`username`**: **string** | The username of the webhook, can be anything you would like. | `Zipline Logs` |
+| **`avatarURL`**: **string** | The avatar of the webhook, can be anything you would like. | `https://some-thing-here.com/image/cat.png` |
+| **`events`**: **Webhook Events** | [See Discord Webhook Events Configuration](#discord-webhook-events-configuration-discordwebhookevents) |  |
 
-| Config Property   | Type     | Description / Expected Values                                                     |
-| ----------------- | -------- | --------------------------------------------------------------------------------- |
-| `orm.type`        | string   | `mariadb`, `mysql`, `postgres`, `cockroach`, `mssql`                              |
-| `orm.host`        | string   | `localhost` or different IP                                                       |
-| `orm.port`        | integer  | `5432` or different pot                                                           |
-| `orm.username`    | string   | username                                                                          |
-| `orm.password`    | string   | password                                                                          |
-| `orm.database`    | string   | database to use                                                                   |
-| `orm.synchronize` | boolean  | synchronize database to database, or not                                          |
-| `orm.logging`     | boolean  | log all queries                                                                   |
-| `orm.entities`    | string[] | entity paths (should not be edited, and should be `["out/src/entities/**/*.js"]`) |
+# Discord Webhook Events Configuration (**`discordWebhook.events.*`**)
+This feature is coming soon, for formatting messages see this
+| Property | Description | Example |
+|-|-|-|
+| **`onUpload`**: **string** | A message to send when a new file is uploaded  | `` |
+| **`onShorten`**: **string** | A message to send when a new URL is shortened  | `` |
+| **`onNote`**: **string** | A message to send when a new note is created  | `` |
+| **`onLogin`**: **string** | A message to send when a user has logged in  | `` |
+| **`onUserEdit`**: **string** | A message to send when a user edits their account | `` |
+| **`onUserReset`**: **string** | A message to send when a user resets their password | `` |
+| **`onUserTokenReset`**: **string** | A message to send when a user resets their token | `` |
+| **`onUserDelete`**: **string** | A message to send when a users account is deleted | `` |
+| **`onUserEdit`**: **string** | A message to send when a user edits their account | `` |
 
-# Session Secret
 
-**Config Property:** `sessionSecret`
-
-A Random string of characters (anything)
-
-# Session Secret
-
-**Config Property:** `saltRounds`
-
-The ammount of salt rounds needed to salt a password! (used for password encryption)
-
-# Meta Configuration
-
-**Config Property:** `meta`
-
-Particles.JS, can be enabled and it's config can be changed willingly.
-
-| Config Property | Type   | Description / Expected Values                                                                |
-| --------------- | ------ | -------------------------------------------------------------------------------------------- |
-| `meta.favicon`  | string | has to be in /public/assets folder and should be formatted as `"/public/assets/<file name>"` |
-| `meta.title`    | string | title of your server shows up like `<title> - Login` or `<title> - Dashboard`                |
