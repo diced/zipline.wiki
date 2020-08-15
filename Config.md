@@ -22,6 +22,10 @@
 | **`length`**: **number** | How long the randomly generated names should be | `4` |
 | **`route`**: **string** | Where uploads are served | `/n` or `/note`, etc |
 
+# Database Configuration (**`database.*`**)
+
+Go [here](https://github.com/typeorm/typeorm/blob/master/docs/connection-options.md) to learn how to format your database configuration, or you can take a look at the example config page and mess around with that.
+
 # Core Configuration (**`core.*`**)
 
 | Property | Description | Example |
