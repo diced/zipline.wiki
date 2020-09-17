@@ -35,6 +35,7 @@
         "sessionSecret": "1234",
         "saltRounds": "10",
         "userTokenLength": 34,
+        "public": false,
         "ssl": {
             "key": "./ssl/server.key",
             "cert": "./ssl/server.crt"
